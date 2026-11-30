@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chúc mừng sinh nhật chị Phương Anh 🎂</title>
+<title>Chúc mừng sinh nhật chị Hoài 🎂</title>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#2a1052;--bg2:#6a1b6e;--bg3:#ff6b9d;--ink:#fff;--gold:#ffd86b;--box:#ff4f81;--box2:#e0305f;--ribbon:#ffd86b}
-@media (prefers-color-scheme: dark){:root{--bg1:#1a0a35}}
+:root{--bg1:#c2438f;--bg2:#ff8fc7;--bg3:#ffd6ec;--ink:#fff;--box:#ff7eb6;--box2:#e84a97;--ribbon:#ffe08a}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden}
 body{font-family:Quicksand,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 110%,var(--bg3),var(--bg2) 45%,var(--bg1));padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -17,7 +16,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 .stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
 .hint{font-size:1.1rem;margin-bottom:28px;animation:pulse 1.6s infinite;text-align:center;padding:0 16px}
 @keyframes pulse{50%{transform:scale(1.08);opacity:.8}}
-/* Hộp quà */
 .gift{position:relative;width:170px;height:170px;cursor:pointer;animation:bob 2s ease-in-out infinite;background:none;border:0;outline-offset:12px}
 @keyframes bob{50%{transform:translateY(-14px)}}
 .gift .body{position:absolute;bottom:0;left:8px;right:8px;height:110px;background:linear-gradient(90deg,var(--box2),var(--box) 50%,var(--box2));border-radius:6px;box-shadow:0 20px 40px #0006}
@@ -26,58 +24,83 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 .gift .v.b{bottom:0;height:110px}.gift .v.l{top:22px;height:46px;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .6s .3s}
 .gift .bow{position:absolute;top:-6px;left:50%;margin-left:-30px;width:60px;height:34px;z-index:4;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .6s .3s}
 .gift .bow:before,.gift .bow:after{content:"";position:absolute;top:0;width:30px;height:30px;border:7px solid var(--ribbon);border-radius:50% 50% 0 50%}
-.gift .bow:before{left:0;transform:rotate(0)}.gift .bow:after{right:0;transform:scaleX(-1)}
+.gift .bow:before{left:0}.gift .bow:after{right:0;transform:scaleX(-1)}
 .gift.open{animation:none;cursor:default}
 .gift.open .lid,.gift.open .v.l,.gift.open .bow{transform:translateY(-150px) rotate(-25deg);opacity:0}
 .gift.shake{animation:shake .5s}
 @keyframes shake{20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}}
-/* Lời chúc */
 .msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:4;pointer-events:none;padding:20px}
-.msg h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(2.4rem,9vw,5.5rem);line-height:1.2;background:linear-gradient(90deg,#ffd86b,#fff,#ff9ec4,#ffd86b);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 12px #0008);transform:scale(0);opacity:0}
-.msg p{margin-top:18px;font-size:clamp(1rem,3.4vw,1.5rem);max-width:30ch;text-shadow:0 2px 10px #0008;opacity:0;transform:translateY(20px)}
+.msg h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(2.2rem,9vw,5.2rem);line-height:1.2;background:linear-gradient(90deg,#ffd86b,#fff,#ff9ec4,#ffd86b);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 12px #0008);transform:scale(0);opacity:0}
+.msg .date{margin-top:14px;font-size:1.1rem;font-weight:700;opacity:0;text-shadow:0 2px 10px #0008}
+.msg p.wish{margin-top:16px;font-size:clamp(1rem,3.4vw,1.4rem);max-width:32ch;text-shadow:0 2px 10px #0008;opacity:0;transform:translateY(20px)}
 .msg.show h1{animation:pop 1s cubic-bezier(.3,1.6,.5,1) forwards,shine 4s linear infinite}
-.msg.show p{animation:up .9s .8s forwards}
+.msg.show .date{animation:fade .8s .7s forwards}
+.msg.show p.wish{animation:up .9s 1.3s forwards}
 @keyframes pop{to{transform:scale(1);opacity:1}}
 @keyframes up{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
 @keyframes shine{to{background-position:300%}}
-/* Bóng bay & hoa */
-.fly{position:fixed;z-index:3;pointer-events:none;will-change:transform}
-.balloon{width:56px;height:70px;border-radius:50% 50% 48% 48%;position:fixed;box-shadow:inset -8px -8px 14px #0003,inset 6px 6px 10px #fff5}
+.balloon{width:56px;height:70px;border-radius:50% 50% 48% 48%;position:fixed;z-index:3;pointer-events:none;box-shadow:inset -8px -8px 14px #0003,inset 6px 6px 10px #fff5}
 .balloon:after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:90px;background:#fffa}
 .balloon:before{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-bottom-color:inherit;border-top:0}
-.flower{font-size:34px;position:fixed;top:-50px;z-index:3;pointer-events:none}
+.flower,.teddy{position:fixed;z-index:3;pointer-events:none;will-change:transform}
+.flower{top:-60px}
 .again{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:6;padding:10px 22px;border-radius:99px;border:2px solid #fff8;background:#0003;color:#fff;font:700 1rem Quicksand,sans-serif;cursor:pointer;display:none;backdrop-filter:blur(6px)}
 .again.show{display:block}
+.modal{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;padding:20px;background:#8a1f5f66;backdrop-filter:blur(6px)}
+.modal.show{display:flex}
+.card{position:relative;width:min(92vw,360px);padding:28px 22px 22px;border-radius:28px;text-align:center;background:linear-gradient(160deg,#fff,#ffe3f1);color:#a1296b;box-shadow:0 20px 60px #8a1f5f88,0 0 0 4px #fff9 inset;animation:cardIn .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cardIn{from{transform:scale(.6);opacity:0}}
+.card .crown{font-size:2.4rem;margin-top:-52px;filter:drop-shadow(0 4px 6px #0003)}
+.card h2{font-family:Pacifico,cursive;font-weight:400;font-size:1.5rem;margin:6px 0 4px}
+.card p{font-size:.95rem;color:#c0538f}
+.card input{margin-top:16px;width:100%;padding:13px 16px;border-radius:99px;border:2px solid #ffb3d9;background:#fff;font:700 1.15rem Quicksand,sans-serif;text-align:center;color:#a1296b;outline:none;letter-spacing:.05em}
+.card input:focus{border-color:#ff5fa8;box-shadow:0 0 0 4px #ff5fa833}
+.card .ok{margin-top:14px;width:100%;padding:13px;border:0;border-radius:99px;background:linear-gradient(90deg,#ff7eb6,#ff4f9a);color:#fff;font:700 1.05rem Quicksand,sans-serif;cursor:pointer;box-shadow:0 8px 20px #ff4f9a66}
+.card .err{min-height:1.3em;margin-top:10px;font-size:.9rem;font-weight:700;color:#e0306f}
+.card .close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:1.6rem;color:#d46aa0;cursor:pointer;line-height:1}
+.card.wrong{animation:shakeX .45s}
+@keyframes shakeX{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
 @media (prefers-reduced-motion:reduce){.gift,.hint{animation:none}}
 </style>
 </head>
 <body>
 <div class="stars" id="stars"></div>
 <canvas id="fx"></canvas>
-<div class="stage" id="stage">
-  <p class="hint" id="hint">🎁 Có một món quà đặc biệt dành cho chị Phương Anh — chạm vào hộp quà nhé!</p>
+<div class="stage">
+  <p class="hint" id="hint">🎁 Món quà đặc biệt dành riêng cho chị Hoài<br>🔒 Nhập mật khẩu là ngày sinh của chị mới mở được nhé!<br>Chạm vào hộp quà để bắt đầu 💗</p>
   <button class="gift" id="gift" aria-label="Mở hộp quà">
     <div class="body"></div><div class="v b"></div>
     <div class="lid"></div><div class="v l"></div><div class="bow"></div>
   </button>
 </div>
 <div class="msg" id="msg">
-  <h1>Chúc Mừng Sinh Nhật<br>Chị Phương Anh! 🎂</h1>
-  <p>🎈 Ngày 18 · 11 · 2026 🎈</p><p>Chúc chị tuổi mới thật rạng rỡ, luôn tươi trẻ, xinh đẹp và hạnh phúc. Mong mọi điều chị ước đều thành hiện thực, mỗi ngày trôi qua đều ngập tràn tiếng cười và yêu thương! 💖</p>
+  <h1>Chúc Mừng Sinh Nhật<br>Chị Hoài! 👑</h1>
+  <div class="date">🎈 30 · 11 🎈</div>
+  <p class="wish">Chúc chị tuổi mới thật rạng rỡ, luôn xinh đẹp, bình yên và hạnh phúc. Mong mọi yêu thương chị trao đi đều được đáp lại thật trọn vẹn, mỗi ngày đều ngập tràn hoa, tiếng cười và những điều dịu dàng nhất! 💖</p>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="card" id="card">
+    <button class="close" id="close" aria-label="Đóng">×</button>
+    <div class="crown">👑</div>
+    <h2 id="mt">Mật khẩu hộp quà</h2>
+    <p>🔒 Nhập mật khẩu là ngày sinh của chị Hoài mới mở được món quà này nhé! 💗</p>
+    <input id="pw" type="text" inputmode="numeric" autocomplete="off" placeholder="ngày / tháng / năm" aria-label="Ngày sinh">
+    <div class="err" id="err" aria-live="polite"></div>
+    <button class="ok" id="ok">Mở quà 🎁</button>
+  </div>
 </div>
 <button class="again" id="again">🎉 Bắn pháo thêm lần nữa</button>
 
 <script>
 const $=id=>document.getElementById(id);
-const cv=$('fx'),cx=cv.getContext('2d');let W,H;
-function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+const cv=$('fx'),cx=cv.getContext('2d');
+function rs(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
 addEventListener('resize',rs);rs();
 const rnd=(a,b)=>a+Math.random()*(b-a);
-// sao nền
 for(let i=0;i<50;i++){const s=document.createElement('i');s.style.left=rnd(0,100)+'%';s.style.top=rnd(0,100)+'%';s.style.animationDelay=rnd(0,3)+'s';$('stars').appendChild(s)}
 
-// Pháo hoa + confetti
-let parts=[],raf;
+let parts=[],raf,running=false;
 const cols=['#ffd86b','#ff6b9d','#6bd5ff','#a78bfa','#7dffb0','#fff'];
 function firework(x,y){const c=cols[Math.floor(rnd(0,cols.length))];
   for(let i=0;i<70;i++){const a=rnd(0,6.283),v=rnd(1.5,6.5);
@@ -90,33 +113,48 @@ function loop(){cx.clearRect(0,0,innerWidth,innerHeight);
     else{p.rot+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}}
   cx.globalAlpha=1;
   if(parts.length||running)raf=requestAnimationFrame(loop);else raf=null}
-let running=false;
 function kick(){if(!raf)raf=requestAnimationFrame(loop)}
 function show(){running=true;kick();let n=0;
-  const iv=setInterval(()=>{firework(rnd(.1,.9)*innerWidth,rnd(.1,.5)*innerHeight);if(++n>14){clearInterval(iv);running=false}},350);
-  firework(innerWidth/2,innerHeight*.35);confetti(160);setTimeout(()=>confetti(100),1500)}
+  const iv=setInterval(()=>{firework(rnd(.1,.9)*innerWidth,rnd(.1,.5)*innerHeight);if(++n>16){clearInterval(iv);running=false}},350);
+  firework(innerWidth/2,innerHeight*.35);confetti(180);setTimeout(()=>confetti(120),1500)}
 
-// Bóng bay
-const bc=['#ff4f81','#ffd86b','#6bd5ff','#a78bfa','#7dffb0','#ff9a4f'];
+const bc=['#ff4f81','#ffd86b','#6bd5ff','#a78bfa','#7dffb0','#ff9a4f','#ff8fd0'];
 function balloons(n){for(let i=0;i<n;i++)setTimeout(()=>{const b=document.createElement('div');b.className='balloon';
   const c=bc[i%bc.length];b.style.background=`radial-gradient(circle at 35% 30%,#fff8,${c} 55%)`;b.style.borderBottomColor=c;
-  const x=rnd(2,92);b.style.left=x+'vw';b.style.top=innerHeight+'px';document.body.appendChild(b);
-  const dur=rnd(6000,10000),sw=rnd(-40,40);
-  b.animate([{transform:'translate(0,0)'},{transform:`translate(${sw}px,-${innerHeight*.5}px)`},{transform:`translate(${-sw}px,-${innerHeight+260}px)`}],{duration:dur,easing:'ease-in-out'}).onfinish=()=>b.remove()},i*220)}
-// Hoa rơi
-const fl=['🌸','🌹','🌷','🌺','💖','💐','🌻'];
-function flowers(n){for(let i=0;i<n;i++)setTimeout(()=>{const f=document.createElement('div');f.className='flower';f.textContent=fl[Math.floor(rnd(0,fl.length))];
-  f.style.left=rnd(0,95)+'vw';f.style.fontSize=rnd(24,44)+'px';document.body.appendChild(f);
-  const sw=rnd(-80,80);f.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${sw}px,${innerHeight*.5}px) rotate(180deg)`},{transform:`translate(${-sw/2}px,${innerHeight+80}px) rotate(400deg)`}],{duration:rnd(5000,9000),easing:'ease-in'}).onfinish=()=>f.remove()},i*150)}
+  b.style.left=rnd(2,92)+'vw';b.style.top=innerHeight+'px';document.body.appendChild(b);
+  const sw=rnd(-40,40);
+  b.animate([{transform:'translate(0,0)'},{transform:`translate(${sw}px,-${innerHeight*.5}px)`},{transform:`translate(${-sw}px,-${innerHeight+260}px)`}],{duration:rnd(6000,10000),easing:'ease-in-out'}).onfinish=()=>b.remove()},i*180)}
 
+const fl=['🌸','🌹','🌷','🌺','🌼','💐','🌻','🪻','🌷','🌹','💖'];
+function flowers(n){for(let i=0;i<n;i++)setTimeout(()=>{const f=document.createElement('div');f.className='flower';f.textContent=fl[Math.floor(rnd(0,fl.length))];
+  f.style.left=rnd(0,95)+'vw';f.style.fontSize=rnd(24,48)+'px';document.body.appendChild(f);
+  const sw=rnd(-80,80);f.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${sw}px,${innerHeight*.5}px) rotate(180deg)`},{transform:`translate(${-sw/2}px,${innerHeight+100}px) rotate(400deg)`}],{duration:rnd(5000,9000),easing:'ease-in'}).onfinish=()=>f.remove()},i*110)}
+
+// Gấu bông bay lên (kèm bóng)
+function teddies(n){for(let i=0;i<n;i++)setTimeout(()=>{const t=document.createElement('div');t.className='teddy';t.textContent=i%4===3?'🐰':'🧸';
+  t.style.left=rnd(3,88)+'vw';t.style.top=innerHeight+'px';t.style.fontSize=rnd(44,80)+'px';document.body.appendChild(t);
+  const sw=rnd(-50,50);
+  t.animate([{transform:'translate(0,0) rotate(-8deg)'},{transform:`translate(${sw}px,-${innerHeight*.5}px) rotate(8deg)`},{transform:`translate(${-sw}px,-${innerHeight+150}px) rotate(-8deg)`}],{duration:rnd(7000,11000),easing:'ease-in-out'}).onfinish=()=>t.remove()},i*450)}
+
+function celebrate(big){show();balloons(big?26:14);flowers(big?80:40);teddies(big?12:7)}
 let opened=false;
-$('gift').addEventListener('click',()=>{
+function openGift(){
   const g=$('gift');if(opened)return;opened=true;
   g.classList.add('shake');$('hint').style.display='none';
   setTimeout(()=>{g.classList.remove('shake');g.classList.add('open');
-    $('msg').classList.add('show');show();balloons(16);flowers(36);
-    setTimeout(()=>$('again').classList.add('show'),3500)},500)});
-$('again').addEventListener('click',()=>{show();balloons(10);flowers(20)});
+    $('msg').classList.add('show');celebrate(true);
+    setTimeout(()=>$('again').classList.add('show'),3500)},500)}
+// Mật khẩu = ngày sinh (chấp nhận 30/11/2000, 30-11-2000, 30.11.2000, 30112000)
+const pw=$('pw'),modal=$('modal'),err=$('err'),card=$('card');
+$('gift').addEventListener('click',()=>{if(opened)return;err.textContent='';pw.value='';modal.classList.add('show');setTimeout(()=>pw.focus(),60)});
+function check(){
+  if(pw.value.replace(/\D/g,'')==='30112000'){modal.classList.remove('show');openGift()}
+  else{err.textContent='Chưa đúng rồi, chị thử lại nhé 💗';card.classList.remove('wrong');void card.offsetWidth;card.classList.add('wrong');pw.select()}}
+$('ok').addEventListener('click',check);
+pw.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+$('close').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+$('again').addEventListener('click',()=>celebrate(false));
 </script>
 </body>
 </html>
